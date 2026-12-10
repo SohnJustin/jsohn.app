@@ -62,9 +62,9 @@ const STATS = [
     sub: "HTML/CSS & CS concepts, ACM CSUF",
   },
   {
-    value: "15%",
-    label: "Latency Reduced",
-    sub: "Socket.io message queuing optimization",
+    value: "29",
+    label: "Vitest Tests Passing",
+    sub: "Mumble 2.0 suite, GitHub Actions CI",
   },
 ];
 
@@ -97,6 +97,73 @@ const EXPERIENCE = [
 const PROJECTS = [
   {
     num: "01",
+    title: "Mumble 2.0 — Real-time Communication App",
+    period: "Dec 2026",
+    tech: [
+      "Next.js 15",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Vercel",
+    ],
+    bullets: [
+      "Rebuilt a real-time chat app solo from scratch as a mobile-first PWA: Next.js 15 + TypeScript + Tailwind front end on Supabase (Postgres, Auth, Realtime, row-level security), deployed on Vercel — email auth, channels, real-time channel and DM messaging, and owner-only channel delete.",
+      "Diagnosed and fixed a row-level-security recursion bug that hid channel memberships: moved the membership check into a SECURITY DEFINER helper and rewrote the channel/member/message policies, restoring channel access and live delivery; 29 Vitest tests pass, with GitHub Actions CI running typecheck, tests, and build.",
+      "Live at mumble-redefined.vercel.app — channels and DMs deliver in real time with no refresh.",
+    ],
+    github: "https://github.com/SohnJustin/mumble-redefined",
+    live: "https://mumble-redefined.vercel.app",
+  },
+  {
+    num: "02",
+    title: "AI StoryTeller Generator",
+    period: "2024 – 2026",
+    tech: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma ORM",
+      "NextAuth",
+      "OpenRouter API",
+    ],
+    bullets: [
+      "Built and deployed a full-stack AI story platform with 4 API routes and email/password auth via NextAuth v5 Credentials provider with bcrypt hashing and JWT sessions.",
+      "Found and fixed a signup flaw that returned the user's bcrypt password hash and verification token: narrowed the response to an explicit field list and added Vitest regression tests.",
+      "Integrated OpenRouter chat completions with a 3-model free-tier fallback list so upstream throttling falls back automatically; guest stories expire after a 3-hour TTL while authenticated stories persist.",
+    ],
+    github: "https://github.com/SohnJustin/AI-storyteller-generator",
+    live: "https://ai-storyteller-generator.vercel.app",
+  },
+  {
+    num: "03",
+    title: "Swipe-Dine",
+    period: "2024",
+    tech: ["React Native", "Expo", "Firebase", "OpenStreetMap"],
+    bullets: [
+      "Built a team React Native/Expo app that discovers restaurants by swiping: device location feeds a swipeable deck of real restaurants, and swiping right saves it to a Firestore liked list.",
+      "Pivoted off Yelp when its free tier ended: seeded 80 real restaurants from OpenStreetMap (20 each in Buena Park, Fullerton, Irvine, and Los Angeles) behind the existing data layer, fixed latent bugs (duplicate city requests, N+1 fetches, overnight-hours handling, an API key logged to the console), and added 30 Vitest tests with GitHub Actions CI.",
+      "Wrote 68 of 73 non-merge commits and merged 41 pull requests on the team repository.",
+    ],
+    github: "https://github.com/SohnJustin/Swipe-Dine",
+    live: null,
+  },
+  {
+    num: "04",
+    title: "VCT Discord Bot",
+    period: "2026",
+    tech: ["Python", "discord.py", "httpx", "Pytest", "GitHub Actions"],
+    bullets: [
+      "Built an async Python Discord bot (discord.py 2.7, httpx) with 8 prefix commands for live games, results, upcoming matches, team/roster lookups, and server setup, focused on North American VCT data.",
+      "Added background tasks polling live matches every 5 minutes and results every 10, posting deduplicated score embeds to #live-games and #match-results; fetches go through a local VLR API with a 5-minute TTL cache.",
+      "Wrote 7 async Pytest unit tests for the data-fetching layer, run by GitHub Actions on pushes to main and every pull request.",
+    ],
+    github: "https://github.com/SohnJustin/vct-discord-bot",
+    live: null,
+  },
+  {
+    num: "05",
     title: "MP4 to Sheet Music Transcription Automator",
     period: "Mar 2026",
     tech: [
@@ -112,74 +179,8 @@ const PROJECTS = [
       "Integrated Spotify's basic-pitch machine learning model for note onset and pitch detection from WAV audio, adjusting onset and frame confidence thresholds above default values to reduce phantom note artifacts.",
       "Implemented beat-aligned sixteenth note quantization using librosa's beat tracker, aligning detected notes to a dynamically generated rhythmic grid and filtering short artifact notes to improve sheet music readability.",
     ],
-    github: "https://github.com/SohnJustin",
-  },
-  {
-    num: "02",
-    title: "VCT Discord Bot",
-    period: "Jan 2026",
-    tech: ["Python", "asyncio", "httpx", "pytest", "Discord.py"],
-    bullets: [
-      "Built a Discord bot that scrapes live Valorant Champions Tour match results and standings by integrating with vlr.gg's API, using asyncio and httpx to handle concurrent requests and response caching to reduce redundant fetches.",
-      "Implemented a modular architecture separating data fetching, command routing, and automated posting logic, making it straightforward to extend with new commands or swap data sources.",
-      "Created test coverage for core modules using pytest with mocked API responses to validate error handling and cache behavior.",
-    ],
-    github: "https://github.com/SohnJustin",
-  },
-  {
-    num: "03",
-    title: "AI StoryTeller Generator App",
-    period: "Aug 2025",
-    tech: [
-      "Next.js",
-      "TypeScript",
-      "Supabase",
-      "Prisma ORM",
-      "TailwindCSS",
-      "OpenAI API",
-    ],
-    bullets: [
-      "Developed an AI-powered script-writing tool for short-form content creators to address growing demands for fast, original content on platforms such as TikTok and Instagram Reels.",
-      "Integrated Supabase Auth and Postgres using Prisma ORM, making database access straightforward while enabling story storage across all accounts.",
-    ],
-    github: "https://github.com/SohnJustin",
-  },
-  {
-    num: "04",
-    title: "Swipe&Dine",
-    period: "Feb – May 2024",
-    tech: [
-      "React Native",
-      "Expo",
-      "Firebase Auth",
-      "Yelp API",
-      "Google Cloud Platform",
-      "Figma",
-    ],
-    bullets: [
-      "Built a cross-platform mobile app (iOS & Android via Expo) that integrates Yelp API and Google Cloud Platform to deliver real-time restaurant recommendations based on user location.",
-      "Implemented Firebase Authentication for secure user login and session management across the full app lifecycle.",
-    ],
-    github: "https://github.com/SohnJustin",
-  },
-  {
-    num: "05",
-    title: "Mumble – Real-time Communication App",
-    period: "Feb – Mar 2024",
-    tech: [
-      "JavaScript",
-      "Node.js",
-      "Express.js",
-      "EJS",
-      "Socket.io",
-      "MongoDB",
-    ],
-    bullets: [
-      "Designed a three-tier role architecture (User, Channel Admin, DB Admin) to support access control, enabling secure channel ownership and administrative moderation.",
-      "Diagnosed Socket.io bottlenecks in user-to-user connections and implemented message queuing, reducing average message delivery latency by 15% for concurrent users.",
-      "Delivered a production-ready product to stakeholders within the three-month schedule, meeting team deliverables and addressing stakeholder concerns.",
-    ],
-    github: "https://github.com/SohnJustin",
+    github: "https://github.com/SohnJustin/music-transcription-automator",
+    live: null,
   },
 ];
 
@@ -644,6 +645,16 @@ function Projects() {
                     </h3>
                   </div>
                   <div className="flex items-center gap-4 shrink-0">
+                    {p.live ? (
+                      <a
+                        href={p.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-mono text-xs text-cyan-400 hover:text-white transition-colors"
+                      >
+                        Live ↗
+                      </a>
+                    ) : null}
                     <a
                       href={p.github}
                       target="_blank"
